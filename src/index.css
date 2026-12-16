@@ -1,1 +1,43 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#1f2937}button{cursor:pointer}input,textarea{font:inherit}
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FFF7E8;
+  --cream-2: #FFF1D6;
+  --paper: #FFFCF3;
+  --purple: #4B2A85;
+  --purple-deep: #341A63;
+  --purple-soft: #EAE0FF;
+  --coral: #FF6B5E;
+  --coral-deep: #E84E41;
+  --coral-soft: #FFE6DF;
+  --mint: #7ED6B8;
+  --mint-soft: #DDF6EB;
+  --sun: #FFC94D;
+  --ink: #2C2244;
+  --muted: #6E6485;
+  --line: #EBDCC2;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Nunito', ui-rounded, system-ui, sans-serif; }
+h1, h2, h3, .display { font-family: 'Fredoka', 'Nunito', system-ui, sans-serif; letter-spacing: -0.01em; }
+::selection { background: var(--sun); color: var(--purple-deep); }
+
+.wheel-shadow { box-shadow: 0 18px 40px rgba(52, 26, 99, .18), 0 4px 0 #E8D7B8; }
+.card-shadow { box-shadow: 0 10px 28px rgba(52, 26, 99, .08); }
+.btn-press:active { transform: translateY(2px) scale(.99); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes confetti-fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(340px) rotate(540deg); opacity: .1; } }
+@keyframes winner-bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06) rotate(-1deg); } }
+.pop-in { animation: pop-in .28s ease both; }
+.float-y { animation: float-y 3.2s ease-in-out infinite; }
+.winner-bounce { animation: winner-bounce 1.4s ease-in-out infinite; }
+.confetti-piece { position: absolute; top: -10px; border-radius: 3px; animation: confetti-fall 2.2s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 22s linear infinite; }
+textarea, input { outline: none; }
+textarea:focus, input:focus { border-color: var(--purple) !important; box-shadow: 0 0 0 4px rgba(75,42,133,.12); }
